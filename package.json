@@ -1,0 +1,61 @@
+{
+  "name": "@errilo/sourcemaps",
+  "version": "0.0.0",
+  "description": "Map minified JavaScript frames back to their source, and say why one cannot be. The logic Errilo runs, for Node.js and browsers.",
+  "keywords": [
+    "source-map",
+    "sourcemap",
+    "debug-id",
+    "stack-trace",
+    "symbolication",
+    "errilo"
+  ],
+  "license": "MIT",
+  "author": "IOfate",
+  "homepage": "https://github.com/geterrilo/sourcemaps#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geterrilo/sourcemaps.git"
+  },
+  "bugs": "https://github.com/geterrilo/sourcemaps/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "oxlint --deny-warnings",
+    "format": "biome check --write .",
+    "format:check": "biome check .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "build": "node scripts/build.ts",
+    "check:package": "node scripts/check-package.ts"
+  },
+  "dependencies": {
+    "@jridgewell/trace-mapping": "^0.3.31"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "@jridgewell/gen-mapping": "0.3.13",
+    "@types/node": "24.19.4",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2"
+  }
+}
