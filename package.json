@@ -1,6 +1,6 @@
 {
   "name": "@errilo/sourcemaps",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Map minified JavaScript frames back to their source, and say why one cannot be. The logic Errilo runs, for Node.js and browsers.",
   "keywords": [
     "source-map",
