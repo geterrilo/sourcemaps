@@ -44,11 +44,13 @@ test('resolveSource gives the paths of node:path, without it', () => {
     ' ',
     'node_modules',
   ]
-  // Same sequence on each run (linear congruential generator).
+  // Same sequence on each run (mulberry32).
   let seed = 42
   const random = (max: number) => {
-    seed = (seed * 1103515245 + 12345) % 2147483648
-    return Math.floor((seed / 2147483648) * max)
+    seed = (seed + 0x6d2b79f5) | 0
+    let mixed = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed
+    return ((mixed ^ (mixed >>> 14)) >>> 0) % max
   }
   const path = () => Array.from({ length: random(7) }, () => parts[random(parts.length)]).join('')
   for (let run = 0; run < 100_000; run++) {
