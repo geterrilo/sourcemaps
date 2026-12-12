@@ -26,6 +26,7 @@ Rules for any AI coding agent working on this repository, and for the people who
 - `src/debug-id.ts`: debug ID of a JavaScript file and of a source map.
 - `src/diagnosis.ts`: reason and hint of a frame.
 - `test/fixtures/`: real Vite and webpack builds of `main.source.js`, never edited.
+- `scripts/oldest-node.mjs`: runs the built package on the oldest Node.js of `engines` (CI). Plain JavaScript: that version does not run TypeScript.
 
 ## Checks before a commit
 
